@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Typing Speed Tester</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        let startTime, endTime;
+
+        function startTest() {
+            document.getElementById("typedText").value = "";
+            document.getElementById("result").innerHTML = "";
+            startTime = new Date().getTime();
+        }
+
+        function endTest() {
+            endTime = new Date().getTime();
+            let totalTime = (endTime - startTime) / 1000; // seconds
+            let sentence = document.getElementById("sentence").innerText;
+            let typedText = document.getElementById("typedText").value;
+
+            let wordsTyped = typedText.trim().split(/\s+/).length;
+            let wpm = (wordsTyped / totalTime) * 60;
+
+            // Accuracy calculation
+            let sentenceWords = sentence.split(" ");
+            let typedWords = typedText.split(" ");
+            let correct = 0;
+
+            for (let i = 0; i < sentenceWords.length; i++) {
+                if (sentenceWords[i] === typedWords[i]) {
+                    correct++;
+                }
+            }
+
+            let accuracy = (correct / sentenceWords.length) * 100;
+
+            document.getElementById("result").innerHTML =
+                `<p><b>Time:</b> ${totalTime.toFixed(2)} sec</p>
+                 <p><b>WPM:</b> ${wpm.toFixed(2)}</p>
+                 <p><b>Accuracy:</b> ${accuracy.toFixed(2)}%</p>`;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Typing Speed Tester</h1>
+        <p id="sentence">{{ sentence }}</p>
+        <textarea id="typedText" rows="5" placeholder="Start typing here..."></textarea>
+        <br>
+        <button onclick="startTest()">Start</button>
+        <button onclick="endTest()">Done</button>
+        <div id="result"></div>
+    </div>
+</body>
+</html>
